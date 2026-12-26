@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="التزاماتي" />
+  <link rel="apple-touch-icon" href="icon.png" />
+  <title>التزاماتي</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #0f9d58;
+      --primary-dark: #0b7a44;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --border: #e2e8f0;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px 14px 40px;
+      background: var(--bg);
+      color: var(--text);
+      direction: rtl;
+    }
+
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 800;
+    }
+
+    header p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .stat-box {
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .stat-value.positive {
+      color: var(--primary);
+    }
+
+    .stat-value.negative {
+      color: var(--danger);
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 16px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--primary);
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .row > div {
+      flex: 1;
+    }
+
+    button {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:active {
+      background: var(--primary-dark);
+    }
+
+    .btn-danger-outline {
+      background: var(--danger-bg);
+      color: var(--danger);
+      padding: 10px;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px;
+      background: var(--bg);
+      border-radius: 12px;
+      gap: 10px;
+    }
+
+    .item-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item-check {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .item-title {
+      font-size: 15px;
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .item.paid .item-title {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .item-amount {
+      font-size: 15px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .delete-btn {
+      width: auto;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--danger-bg);
+      color: var(--danger);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      padding: 16px 0;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .section-header h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .badge {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--bg);
+      padding: 4px 8px;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>التزاماتي</h1>
+      <p>يتم الحفظ تلقائياً على جهازك في Safari</p>
+    </header>
+
+    <div class="card">
+      <label for="incomeInput">الراتب / الدخل الشهري (ر.س)</label>
+      <input id="incomeInput" type="number" inputmode="decimal" placeholder="مثال: 10000" />
+      <div class="summary-grid">
+        <div class="stat-box">
+          <div class="stat-label">إجمالي الالتزامات</div>
+          <div class="stat-value" id="totalExpenses">0 ر.س</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">المتبقي</div>
+          <div class="stat-value positive" id="remaining">0 ر.س</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">تم سداده</div>
+          <div class="stat-value positive" id="paidTotal">0 ر.س</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">باقي للسداد</div>
+          <div class="stat-value" id="unpaidTotal">0 ر.س</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-header">
+        <h2>إضافة التزام جديد</h2>
+      </div>
+      <div class="row">
+        <div>
+          <label for="itemName">اسم البند</label>
+          <input id="itemName" type="text" placeholder="مثال: إيجار" />
+        </div>
+        <div style="max-width: 130px;">
+          <label for="itemAmount">المبلغ (ر.س)</label>
+          <input id="itemAmount" type="number" inputmode="decimal" placeholder="0" />
+        </div>
+      </div>
+      <button class="btn-primary" id="addBtn">إضافة الالتزام</button>
+    </div>
+
+    <div class="card">
+      <div class="section-header">
+        <h2>قائمة الالتزامات</h2>
+        <span class="badge" id="countBadge">0 بنود</span>
+      </div>
+      <div class="list" id="itemsList"></div>
+      <button class="btn-danger-outline" id="resetPaidBtn">إعادة تعيين علامات السداد (شهر جديد)</button>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "labo_obligations_v1";
+
+    let state = {
+      income: "",
+      items: []
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state.income = parsed.income ?? "";
+          state.items = Array.isArray(parsed.items) ? parsed.items : [];
+        }
+      } catch (e) {
+        console.error("Error loading data:", e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error("Error saving data:", e);
+      }
+    }
+
+    function formatCurrency(num) {
+      const val = Number(num) || 0;
+      return val.toLocaleString("en-US", { maximumFractionDigits: 2 }) + " ر.س";
+    }
+
+    function render() {
+      const incomeInput = document.getElementById("incomeInput");
+      if (document.activeElement !== incomeInput) {
+        incomeInput.value = state.income;
+      }
+
+      const income = Number(state.income) || 0;
+      let total = 0;
+      let paid = 0;
+
+      state.items.forEach(item => {
+        const amount = Number(item.amount) || 0;
+        total += amount;
+        if (item.paid) paid += amount;
+      });
+
+      const unpaid = total - paid;
+      const remaining = income - total;
+
+      document.getElementById("totalExpenses").textContent = formatCurrency(total);
+      document.getElementById("paidTotal").textContent = formatCurrency(paid);
+      document.getElementById("unpaidTotal").textContent = formatCurrency(unpaid);
+
+      const remainingEl = document.getElementById("remaining");
+      remainingEl.textContent = formatCurrency(remaining);
+      remainingEl.className = "stat-value " + (remaining >= 0 ? "positive" : "negative");
+
+      document.getElementById("countBadge").textContent = state.items.length + " بنود";
+
+      const listEl = document.getElementById("itemsList");
+      listEl.innerHTML = "";
+
+      if (state.items.length === 0) {
+        listEl.innerHTML = '<div class="empty">لا توجد التزامات مضافة بعد</div>';
+        return;
+      }
+
+      state.items.forEach((item, index) => {
+        const div = document.createElement("div");
+        div.className = "item" + (item.paid ? " paid" : "");
+
+        const info = document.createElement("div");
+        info.className = "item-info";
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.className = "item-check";
+        checkbox.checked = !!item.paid;
+        checkbox.addEventListener("change", () => {
+          state.items[index].paid = checkbox.checked;
+          saveState();
+          render();
+        });
+
+        const title = document.createElement("span");
+        title.className = "item-title";
+        title.textContent = item.name;
+
+        info.appendChild(checkbox);
+        info.appendChild(title);
+
+        const amount = document.createElement("span");
+        amount.className = "item-amount";
+        amount.textContent = formatCurrency(item.amount);
+
+        const delBtn = document.createElement("button");
+        delBtn.className = "delete-btn";
+        delBtn.textContent = "حذف";
+        delBtn.addEventListener("click", () => {
+          state.items.splice(index, 1);
+          saveState();
+          render();
+        });
+
+        div.appendChild(info);
+        div.appendChild(amount);
+        div.appendChild(delBtn);
+        listEl.appendChild(div);
+      });
+    }
+
+    document.getElementById("incomeInput").addEventListener("input", (e) => {
+      state.income = e.target.value;
+      saveState();
+      render();
+    });
+
+    document.getElementById("addBtn").addEventListener("click", () => {
+      const nameInput = document.getElementById("itemName");
+      const amountInput = document.getElementById("itemAmount");
+      const name = nameInput.value.trim();
+      const amount = parseFloat(amountInput.value);
+
+      if (!name || isNaN(amount) || amount <= 0) {
+        alert("أدخل اسم البند ومبلغاً صحيحاً");
+        return;
+      }
+
+      state.items.push({ name, amount, paid: false });
+      nameInput.value = "";
+      amountInput.value = "";
+      saveState();
+      render();
+    });
+
+    document.getElementById("resetPaidBtn").addEventListener("click", () => {
+      if (state.items.length === 0) return;
+      state.items.forEach(item => item.paid = false);
+      saveState();
+      render();
+    });
+
+    loadState();
+    render();
+  </script>
+</body>
+</html>
